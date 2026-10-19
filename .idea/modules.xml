@@ -2,7 +2,8 @@
 <project version="4">
   <component name="ProjectModuleManager">
     <modules>
-      <module fileurl="file://$PROJECT_DIR$/.idea/product-api.iml" filepath="$PROJECT_DIR$/.idea/product-api.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/Week 5.iml" filepath="$PROJECT_DIR$/.idea/Week 5.iml" />
+      <module fileurl="file://$PROJECT_DIR$/product-api/product-api.iml" filepath="$PROJECT_DIR$/product-api/product-api.iml" />
     </modules>
   </component>
 </project>
