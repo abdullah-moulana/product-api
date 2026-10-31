@@ -37,8 +37,21 @@ public class ProductController {
         return productService.addProduct(product);
     }
 
+    // NEW — POST a DigitalProduct (keeps downloadUrl and fileSizeMB)
+    @PostMapping("/products/digital")
+    public Product addDigitalProduct(@RequestBody DigitalProduct product) {
+        return productService.addProduct(product);
+    }
+
+    // NEW — POST a PhysicalProduct (keeps weightKg and dimensions)
+    @PostMapping("/products/physical")
+    public Product addPhysicalProduct(@RequestBody PhysicalProduct product) {
+        return productService.addProduct(product);
+    }
+
     @DeleteMapping("/products/{id}")
     public void deleteProduct(@PathVariable Long id) {
         productService.deleteProduct(id);
     }
+
 }
