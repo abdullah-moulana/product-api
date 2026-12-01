@@ -22,6 +22,12 @@ public class ProductController {
         return productService.getAllProducts();
     }
 
+    // Tutorial 5: every product answers in its own way — no type checks here
+    @GetMapping("/products/summaries")
+    public List<String> getSummaries() {
+        return productService.getAllSummaries();
+    }
+
     @GetMapping("/products/search")
     public List<Product> search(@RequestParam String name) {
         return productService.findByName(name);
@@ -32,18 +38,20 @@ public class ProductController {
         return productService.getProductById(id).orElse(null);
     }
 
+    // Tutorial 5: Product is now abstract, so Jackson cannot build one from JSON.
+    // Temporary fix — accept a concrete subclass (proper fix in Lectures 6/7).
     @PostMapping("/products")
-    public Product addProduct(@RequestBody Product product) {
+    public Product addProduct(@RequestBody DigitalProduct product) {
         return productService.addProduct(product);
     }
 
-    // NEW — POST a DigitalProduct (keeps downloadUrl and fileSizeMB)
+    // POST a DigitalProduct (keeps downloadUrl and fileSizeMB)
     @PostMapping("/products/digital")
     public Product addDigitalProduct(@RequestBody DigitalProduct product) {
         return productService.addProduct(product);
     }
 
-    // NEW — POST a PhysicalProduct (keeps weightKg and dimensions)
+    // POST a PhysicalProduct (keeps weightKg and dimensions)
     @PostMapping("/products/physical")
     public Product addPhysicalProduct(@RequestBody PhysicalProduct product) {
         return productService.addProduct(product);

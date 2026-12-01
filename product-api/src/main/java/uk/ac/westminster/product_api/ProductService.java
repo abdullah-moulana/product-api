@@ -43,6 +43,15 @@ public class ProductService {
         products.removeIf(p -> p.getId().equals(id));
     }
 
+    // Tutorial 5: one line, no instanceof, no casts — polymorphism does the work
+    public List<String> getAllSummaries() {
+        List<String> summaries = new ArrayList<>();
+        for (Product p : products) {
+            summaries.add(p.getSummary());
+        }
+        return summaries;
+    }
+
     public List<Product> findByName(String name) {
         return products.stream()
                 .filter(p -> p.getName().contains(name))
