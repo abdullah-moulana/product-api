@@ -1,6 +1,7 @@
 package uk.ac.westminster.product_api;
 
-public class Product {
+// Tutorial 5: abstract — nobody can create a meaningless "plain" Product.
+public abstract class Product {
 
     private Long id;
     private String name;
@@ -14,6 +15,8 @@ public class Product {
         this.name = name;
         this.price = price;
     }
+
+    public abstract String getSummary();
 
     public Long getId() {
         return id;

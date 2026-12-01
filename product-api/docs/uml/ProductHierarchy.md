@@ -1,30 +1,69 @@
-# Product Hierarchy — Tutorial 4
-
 ```mermaid
 classDiagram
     class Product {
+        <<abstract>>
         -Long id
         -String name
         -double price
+        +getSummary()* String
         +getId() Long
         +getName() String
         +getPrice() double
     }
 
+    class Discountable {
+        <<interface>>
+        +applyDiscount(double rate) void
+        +getDiscountedPrice() double
+    }
+
     class DigitalProduct {
-        -String downloadUrl
+        -String downloadUr
         -double fileSizeMB
-        +getDownloadUrl() String
-        +getFileSizeMB() double
+        -double discountedPrice
+        +getSummary() String
+        +applyDiscount(double rate) void
+        +getDiscountedPrice() double
     }
 
     class PhysicalProduct {
         -double weightKg
         -String dimensions
-        +getWeightKg() double
-        +getDimensions() String
+        -double discountedPrice
+        +getSummary() String
+        +applyDiscount(double rate) void
+        +getDiscountedPrice() double
+    }
+
+    class ProductController {
+        -ProductService productService
+        +getAllProducts() List~Product~
+    }
+
+    class ProductService {
+        -ProductRepository repository
+        +getProductById(Long id) Product
+    }
+
+    class ProductRepository {
+        <<interface>>
+        +findAll() List~Product~
+        +findById(Long id) Optional~Product~
+        +save(Product product) Product
+        +delete(Long id) void
+    }
+
+    class InMemoryProductRepository {
+        -Map~Long, Product~ store
+        -Long nextId
     }
 
     Product <|-- DigitalProduct
     Product <|-- PhysicalProduct
+    Discountable <|.. DigitalProduct
+    Discountable <|.. PhysicalProduct
+
+    ProductRepository <|.. InMemoryProductRepository
+    ProductController ..> ProductService
+    ProductService ..> ProductRepository
 ```
